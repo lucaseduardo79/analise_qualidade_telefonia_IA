@@ -1,0 +1,33 @@
+[
+  {
+    "name": "${var.app_name}-container",
+    "image": "${aws_ecr_repository.app.repository_url}:latest",
+    "essential": true,
+    "portMappings": [
+      {
+        "containerPort": "${var.container_port}",
+        "hostPort": "${var.container_port}",
+        "protocol": "tcp"
+      }
+    ],
+    "environment": [
+      { "name": "S3_BUCKET", "value": "${var.s3_bucket}" },
+      { "name": "REDSHIFT_DB", "value": "${var.redshift_db}" },
+      { "name": "REDSHIFT_HOST", "value": "${var.redshift_host}" },
+      { "name": "REDSHIFT_USER", "value": "${var.redshift_user}" },
+      { "name": "REDSHIFT_PASSWORD", "value": "${var.redshift_password}" },
+      { "name": "OPENAI_API_KEY", "value": "${var.openai_api_key}" },
+      { "name": "AWS_ACCESS_KEY_ID", "value": "${var.aws_access_key_id}" },
+      { "name": "AWS_SECRET_ACCESS_KEY", "value": "${var.aws_secret_access_key}" },
+      { "name": "AWS_ACCOUNT_ID", "value": "${var.aws_account_id}" }
+    ],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/${var.app_name}",
+        "awslogs-region": "${var.aws_region}",
+        "awslogs-stream-prefix": "${var.app_name}"
+      }
+    }
+  }
+]
